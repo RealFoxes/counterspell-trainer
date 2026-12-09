@@ -1,18 +1,18 @@
 {
   "slug": "counterspell-trainer",
   "name": "Counterspell Trainer",
-  "version": "0.3.0-pre.1",
+  "version": "0.3.0-pre.2",
   "author": "RealFoxes",
   "description": "Configurable Counterspell practice on the stock Deadlock map, with hero and ability selection, random modes and a timing timeline.",
   "language": "LANGUAGE_TYPESCRIPT",
   "map": "dl_midtown",
-  "placement": "dedicatedOnly",
+  "placement": "dedicatedAllowed",
   "games": [
     {
       "gameId": "mod-counterspell-trainer",
       "name": "Counterspell Trainer",
       "summary": "Practice Counterspell against configurable enemy abilities.",
-      "description": "Solo Counterspell practice on the stock Deadlock map. Hold Tab to choose heroes, toggle abilities and configure attack direction, distance and pauses. Release Tab to practice, then review the timing timeline. The interface is currently in Russian. Experimental: 11 abilities have passed native hit/block checks; other enabled abilities are marked unverified.",
+      "description": "Solo Counterspell practice on the stock Deadlock map, hosted on your PC through Hyperline. Hold Tab to choose heroes, toggle abilities and configure attack direction, distance and pauses. Release Tab to practice, then review the timing timeline. The interface is currently in Russian. Experimental: 11 abilities have passed native hit/block checks; other enabled abilities are marked unverified.",
       "players": "1 (solo practice)",
       "length": "As long as you like",
       "seating": "GAME_SEATING_ROTATION",

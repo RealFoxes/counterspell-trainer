@@ -10,7 +10,7 @@ const readJson = name => JSON.parse(fs.readFileSync(path.join(root, name), 'utf8
 const manifest = readJson('mod.json')
 assert.match(manifest.version, /^\d+\.\d+\.\d+-pre\.\d+$/, 'Use a new preview version before preparing Hyperline')
 assert.equal(manifest.version, readJson('package.json').version)
-assert.equal(manifest.placement, 'dedicatedOnly', 'Training changes the whole map; use a dedicated session')
+assert.equal(manifest.placement, 'dedicatedAllowed', 'Solo training should start on the lobby leader\'s PC')
 assert.equal(manifest.map, 'dl_midtown')
 assert.equal(manifest.games.length, 1)
 const [game] = manifest.games
@@ -77,7 +77,7 @@ for (const name of files) {
 }
 fs.copyFileSync(path.join(root, 'LICENSE'), path.join(destination, 'LICENSE'))
 fs.copyFileSync(path.join(root, 'third_party/MODLOCK-LICENSE.txt'), path.join(destination, 'MODLOCK-LICENSE.txt'))
-for (const name of ['README.ru.md', 'notes.en.md', 'notes.ru.md', 'VALIDATION.md']) {
+for (const name of ['README.ru.md', 'notes.en.md', 'notes.ru.md', 'VALIDATION.md', 'LOCAL-APPROVAL.txt']) {
   fs.copyFileSync(path.join(root, 'release/hyperline', name), path.join(destination, name))
 }
 fs.writeFileSync(path.join(destination, 'SHA256SUMS.txt'), sums.join('\n') + '\n')

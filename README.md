@@ -35,11 +35,12 @@ starts with a predicted impact time and learns from observed impacts.
 
 ## Hyperline preview
 
-Version **0.3.0-pre.1** prepares the mode for Hyperline's servers. Enter from its
-Hyperline game page after publication; the local Escape menu addon and
-Start-Trainer.cmd are not needed for this path. The preview is for **one human**,
-with a Russian interface. Actual deployment and client UI delivery still need
-to be checked in a Hyperline Draft before Live.
+Version **0.3.0-pre.2** lets Hyperline start solo training on your PC, like
+Freestyle. Enter from its Hyperline game page after publication; Hyperline
+starts the local server and connects Deadlock. The preview is for **one human**,
+with a Russian interface. The old Escape menu addon and Start-Trainer.cmd are
+not needed for this path. The local Hyperline join and UI still need to be
+checked in a fresh Draft lobby before Live.
 
 To prepare the creator's release from source:
 
@@ -48,7 +49,7 @@ npm ci
 npm run release:hyperline
 ```
 
-The result is in `dist/hyperline/0.3.0-pre.1`. Preparation runs release checks
+The result is in `dist/hyperline/0.3.0-pre.2`. Preparation runs release checks
 without uploading. See [publishing instructions](docs/PUBLISHING.md#hyperline)
 for the Draft upload and test steps.
 
@@ -91,7 +92,7 @@ the stock map files remain unchanged. Late-spawning objectives are removed too.
 
 ```powershell
 npm run release:dmm
-python tools/verify-release.py dist/0.3.0-pre.1
+python tools/verify-release.py dist/0.3.0-pre.2
 ```
 
 Building DMM packages requires the installed game and a prepared Modlock

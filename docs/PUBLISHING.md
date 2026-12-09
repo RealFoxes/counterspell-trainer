@@ -19,8 +19,9 @@ the Modlock notices when redistributing a built player package.
 
 ## Hyperline
 
-The preview is **0.3.0-pre.1**, by **RealFoxes**. It uses Hyperline's session
-startup and Modlock's interface. Players enter from the game's Hyperline page;
+The preview is **0.3.0-pre.2**, by **RealFoxes**. It uses Hyperline's session
+startup and Modlock's interface. Hyperline starts a solo lobby on its leader's
+PC, like Freestyle. Players enter from the game's Hyperline page;
 they do not install the local Escape menu addon or run Start-Trainer.cmd.
 
 1. Sign in at [Hyperline Creators](https://hyperline.gg/creators) with the
@@ -34,7 +35,7 @@ npm run release:hyperline
 
 This builds with the official publisher's **local archive** destination, runs
 TypeScript, unit tests and a sandbox smoke check, and prepares
-`dist/hyperline/0.3.0-pre.1`. Nothing is uploaded or installed into the game.
+`dist/hyperline/0.3.0-pre.2`. Nothing is uploaded or installed into the game.
 The `mod/` snapshot contains only the release bundle, manifest and data; source
 maps, local launchers, menu VPKs and logs stay out. SHA256SUMS.txt lists its hashes.
 
@@ -59,9 +60,15 @@ copy, rules and the two existing gameplay screenshots. The interface itself is
 currently Russian. Screenshot links use an immutable GitHub commit; they can
 also be replaced on the game's page without a release.
 
-The manifest requests `placement: dedicatedOnly`, so Draft and Live sessions
-run on Hyperline's servers: map cleanup and server-wide training rules require
-a server dedicated to this mode. `GAME_SEATING_ROTATION` leaves teams to the script and
+The manifest sets `placement: dedicatedAllowed`, so a solo lobby runs on its
+leader's PC and a Draft always runs locally. Hyperline manages that local
+server; a loopback address such as 127.0.0.1:27067 is expected. Open a **new**
+lobby after publishing the update: an existing dedicated session keeps its
+placement. Hyperline may require review before a code release can run on PCs;
+creator access alone does not grant trusted-creator status. If the release is
+approved for servers only, request local-code approval through Hyperline.
+
+`GAME_SEATING_ROTATION` leaves teams to the script and
 `GAME_HEROES_MOD` leaves hero selection to the trainer. The `players` text is
 informational, not a lobby limit; multiplayer training is unsupported in this
 preview. Test alone. Server ticks and connection latency affect timing feedback.

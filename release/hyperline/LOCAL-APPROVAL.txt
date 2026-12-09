@@ -1,0 +1,17 @@
+Hi, realfoxes here. I've published Counterspell Trainer 0.3.0-pre.2 as a
+prerelease with placement: dedicatedAllowed, so solo practice can run on the
+player's PC through Hyperline, like Freestyle.
+
+The upload succeeded, but the response is REVIEW_STATE_APPROVED_FOR_SERVERS:
+"Plays on Hyperline's game servers until a reviewer approves it for players' PCs".
+
+Could you review this release for local execution? It's a solo Counterspell
+trainer on dl_midtown with configurable opponents, a hold-Tab menu and a timing
+timeline. The code is TypeScript using the Modlock API; the Hyperline mode
+contains no custom client scripts or native client modules.
+
+Source: https://github.com/RealFoxes/counterspell-trainer
+Mod: counterspell-trainer
+Release: 0.3.0-pre.2
+
+Thank you!

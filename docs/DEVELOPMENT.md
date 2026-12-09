@@ -83,7 +83,7 @@ the interface relay off, so they do not replace a running client's UI package.
 `--mod=PATH` tests a built release instead of the default project build:
 
 ```powershell
-node test/integration.mjs map 0 --port=27167 --mod=dist/hyperline/0.3.0-pre.1/mod
+node test/integration.mjs map 0 --port=27167 --mod=dist/hyperline/0.3.0-pre.2/mod
 ```
 
 ## Hyperline preview
@@ -112,7 +112,7 @@ Hyperline as a prerelease. It is never called by CI or release preparation.
 
 ```powershell
 npm run release:dmm
-python tools/verify-release.py dist/0.3.0-pre.1
+python tools/verify-release.py dist/0.3.0-pre.2
 powershell -NoProfile -ExecutionPolicy Bypass -File test/release-smoke.ps1
 ```
 

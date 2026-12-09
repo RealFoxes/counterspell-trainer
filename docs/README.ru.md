@@ -1,4 +1,4 @@
-# Counterspell Trainer 0.3.0-pre.1 — Deadlock
+# Counterspell Trainer 0.3.0-pre.2 — Deadlock
 
 [English](../README.md) · Автор: **RealFoxes** · [MIT](../LICENSE)
 
@@ -21,9 +21,9 @@
 
 ## Версия для Hyperline
 
-Подготовлена тестовая версия **0.3.0-pre.1**, рассчитанная на одного человека.
-Интерфейс остаётся на русском. Hyperline запускает сессию на своём сервере и
-подключает игрока; локальная кнопка в Esc и Start-Trainer.cmd для этого пути
+Подготовлена тестовая версия **0.3.0-pre.2**, рассчитанная на одного человека.
+Интерфейс остаётся на русском. Hyperline сам запускает сервер на твоём ПК и
+подключает Deadlock, как в Freestyle; локальная кнопка в Esc и Start-Trainer.cmd для этого пути
 не нужны. Настройки на Tab и таймлайн остаются частью игрового режима.
 
 Для подготовки и загрузки из корня проекта:
@@ -35,9 +35,9 @@ npm run release:hyperline
 npm run publish:hyperline
 ```
 
-Подготовка сохраняет проверяемые файлы в `dist/hyperline/0.3.0-pre.1` и ничего
+Подготовка сохраняет проверяемые файлы в `dist/hyperline/0.3.0-pre.2` и ничего
 не загружает на сайт. Команда publish открывает вход через Steam при
-необходимости. Запуск на серверах Hyperline нужно проверить в Draft без
+необходимости. Локальный запуск через Hyperline нужно проверить в новом Draft без
 локального установщика перед Live; пока эта проверка не выполнена.
 Подробные шаги: [инструкция Hyperline](../release/hyperline/README.ru.md).
 
@@ -119,7 +119,7 @@ node test/integration.mjs roster
 
 ## Публичная сборка для DMM
 
-Автор: **RealFoxes**. Команда `npm run release:dmm` создаёт в `dist/0.3.0-pre.1` два
+Автор: **RealFoxes**. Команда `npm run release:dmm` создаёт в `dist/0.3.0-pre.2` два
 проверяемых архива: меню для DMM и обязательный серверный пакет для Windows.
 Игрокам не нужно устанавливать Node.js или npm. DMM устанавливает кнопку,
 `Start-Server.cmd` из распакованного серверного пакета поднимает тренировку.
@@ -131,7 +131,7 @@ node test/integration.mjs roster
 
 ```powershell
 npm run release:dmm
-python tools/verify-release.py dist/0.3.0-pre.1
+python tools/verify-release.py dist/0.3.0-pre.2
 # После остановки обычного сервера:
 powershell -NoProfile -ExecutionPolicy Bypass -File test/release-smoke.ps1
 ```
