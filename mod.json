@@ -1,0 +1,9 @@
+{
+  "slug": "counterspell-trainer",
+  "name": "Counterspell Trainer",
+  "version": "0.2.1",
+  "author": "RealFoxes",
+  "description": "Configurable Counterspell practice on the stock Deadlock map, with hero and ability selection, random modes and a timing timeline.",
+  "language": "LANGUAGE_TYPESCRIPT",
+  "map": "dl_midtown"
+}

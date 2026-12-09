@@ -1,0 +1,47 @@
+# Installed dependencies and generated output
+node_modules/
+build/
+dist/
+coverage/
+__pycache__/
+*.py[cod]
+
+# Local game state, logs and backups
+.runtime/
+.local/
+logs/
+*.log
+*.jsonl
+*.pid
+*.bak
+*.tmp
+gameinfo*.gi
+
+# Local credentials and environment
+.env
+.env.*
+!.env.example
+!.env.sample
+.npmrc
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Binary release assets belong in GitHub Releases
+*.vpk
+*.exe
+*.dll
+*.zip
+*.7z
+*.rar
+*.webm
+
+# Personal editor and OS files
+.vscode/*
+!.vscode/extensions.json
+*.code-workspace
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

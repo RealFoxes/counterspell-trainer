@@ -1,0 +1,16 @@
+{
+  "gameBuild": "27191891",
+  "abilities": [
+    "ability_fire_bomb",
+    "ability_sleep_dagger",
+    "ability_ult_combo",
+    "ability_warden_lock_down",
+    "citadel_ability_chrono_swap",
+    "citadel_ability_hook",
+    "citadel_ability_power_slash",
+    "citadel_ability_psychic_lift",
+    "citadel_ability_static_charge",
+    "citadel_ability_stomp",
+    "citadel_ability_tengu_stone_form"
+  ]
+}
