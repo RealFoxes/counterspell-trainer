@@ -15,6 +15,17 @@ Built with [Modlock](https://github.com/paralin/modlock), using the stock
 - Adjust attack direction, distance and pauses.
 - Review a timeline with a parry input window and colored press markers.
 - Automatic Counterspell item, health and cooldown resets between attempts.
+- Guardian towers and Walkers are removed from the training map without kill rewards.
+
+## Screenshots
+
+Hero selection and ability settings while holding Tab:
+
+![Counterspell Trainer settings with hero and ability selection](docs/images/settings.png)
+
+A successful Counterspell with the timing window and press markers:
+
+![Successful Counterspell and confirmed timing timeline](docs/images/training.png)
 
 **Prototype status:** the catalog lists 44 heroes and 176 main ability slots
 from Steam build **27191891**. Passive and known utility abilities are locked.
@@ -47,6 +58,8 @@ the trainer's marked menu search path from `gameinfo.gi`.
 The installer adds its own menu addon and backs up `gameinfo.gi` under
 `.runtime/`. Training rules run on the local training server. Other mods that
 replace the same Escape menu can conflict; game updates can require a rebuild.
+The trainer removes Guardian towers and Walkers only in its training server;
+the stock map files remain unchanged. Late-spawning objectives are removed too.
 
 ## Distribution
 

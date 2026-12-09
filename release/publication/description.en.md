@@ -8,6 +8,7 @@ Practice Counterspell locally on Deadlock's stock map.
 - Hold Tab to configure; a compact HUD stays visible during practice.
 - Timeline with a parry input window and colored press markers.
 - Automatic item, health and cooldown resets between attempts.
+- Guardian towers and Walkers removed from the training server.
 
 **Both release downloads are required.** The DMM ZIP installs the menu button.
 The Server-Windows ZIP runs the local training server. This is not a standalone

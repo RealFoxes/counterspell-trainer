@@ -11,7 +11,9 @@ $layoutResource = 'panorama/layout/hud_escape_menu.vxml_c'
 $archives = [Collections.Generic.List[string]]::new()
 $gameLog = Join-Path $tools.game 'game\citadel\console.log'
 if (-not $Stock -and (Test-Path -LiteralPath $gameLog)) {
-    $logText = [IO.File]::ReadAllText($gameLog)
+    $logStream = [IO.File]::Open($gameLog, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite)
+    $logReader = New-Object IO.StreamReader($logStream, [Text.Encoding]::UTF8)
+    try { $logText = $logReader.ReadToEnd() } finally { $logReader.Dispose() }
     foreach ($match in [regex]::Matches($logText, '\[Filesystem\]\s+GAME\s+"([^"]+\.vpk)"\s+\(vpk\)')) {
         $candidate = $match.Groups[1].Value
         if ($candidate -like '*\counterspell_trainer_menu\*') { continue }
@@ -62,7 +64,7 @@ if (Test-Path -LiteralPath $legacyLayout) { Remove-Item -LiteralPath $legacyLayo
 $scriptDir = Join-Path $menuRoot 'panorama\scripts'
 New-Item -ItemType Directory -Force -Path $scriptDir | Out-Null
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'menu-diagnostics.js') -Destination (Join-Path $scriptDir 'counterspell_trainer_menu.js') -Force
-$metadata = [pscustomobject]@{ revision = 3; resource = $layoutResource; sourceArchive = $sourceArchive; sourceArchiveModified = (Get-Item -LiteralPath $sourceArchive).LastWriteTimeUtc.ToString('o'); existingScriptIncludes = $scripts.SelectNodes('include').Count - 1; rendererArchive = $null }
+$metadata = [pscustomobject]@{ revision = 4; resource = $layoutResource; sourceArchive = $sourceArchive; sourceArchiveModified = (Get-Item -LiteralPath $sourceArchive).LastWriteTimeUtc.ToString('o'); existingScriptIncludes = $scripts.SelectNodes('include').Count - 1; rendererArchive = $null }
 [IO.File]::WriteAllText((Join-Path $menuWork 'menu-source.json'), ($metadata | ConvertTo-Json), (New-Object Text.UTF8Encoding($false)))
 $vpk = if ($OutputFile) { [IO.Path]::GetFullPath($OutputFile) } else { Join-Path $TrainerRuntime 'counterspell-menu.vpk' }
 & $tools.modlock panorama compile $menuRoot -o $vpk

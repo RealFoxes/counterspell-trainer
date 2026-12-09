@@ -55,12 +55,14 @@ maintenance operation. Verified labels are cleared when the game build changes.
 
 ## Native integration probes
 
-Stop the regular trainer first. These probes start a real local game server:
+These probes start a real local game server. Stop the regular trainer first
+when using the default port, or pass a separate port as in the map example:
 
 ```powershell
 node test/integration.mjs
 node test/integration.mjs citadel_ability_psychic_lift
 node test/integration.mjs roster
+node test/integration.mjs map --port=27167
 ```
 
 The default checks three original drills. An ability probe first observes a
@@ -70,6 +72,11 @@ to ignored `logs/`; review and redact it before sharing.
 
 After reviewing passing logs, `python tools/refresh-validation.py` updates
 `data/validation.json`. With no passing logs it leaves the existing file alone.
+
+The `map` probe checks that stock Guardian towers and Walkers are removed,
+spawns another tower after startup, and verifies that the periodic cleanup
+removes it too. `--port=27167` runs on a separate game port. Native probes leave
+the interface relay off, so they do not replace a running client's UI package.
 
 ## Release checks
 

@@ -1,7 +1,7 @@
 import {
-  addBot, Buttons, command, followAction, log, onAbilityCast, onDamage, onDamaged,
-  onFrame, onInput, onPlayerJoin, onPlayerLeave, onStart, precache, serverCommand,
-  setRespawnDelay, watchInput, type Player,
+  addBot, Buttons, command, findEntities, followAction, log, onAbilityCast, onDamage, onDamaged,
+  onFrame, onInput, onPlayerJoin, onPlayerLeave, onStart, onWorld, precache, removeEntities, serverCommand,
+  setRespawnDelay, spawnNpc, watchInput, type Player,
 } from 'modlock'
 import { apply } from 'modlock/console'
 import { heroes, abilityByKey } from './catalog'
@@ -15,11 +15,15 @@ let rosterProbe = false
 const rosterResults = new Set<string>()
 let rosterAttempts = 0
 let rosterLastTrial = -1
+const trainingObstacles = ['npc_trooper_boss', 'npc_boss_tier2'] as const
+let nextCleanup = 0, removedObstacles = 0
+let mapProbe = false, mapProbeSpawnedAt = 0, mapProbeInitial = 0
 onStart(args => {
   apply({ citadel_trooper_spawn_enabled: false, citadel_neutral_spawn_enabled: false, citadel_allow_duplicate_heroes: true, sv_cheats: true })
   precache({ heroes: heroes.map(h => h.name) })
   watchInput(Buttons.parry)
   rosterProbe = args.includes('roster-probe')
+  mapProbe = args.includes('map-probe')
   probe = args.includes('probe') || rosterProbe
   const keyArg = args.find(a => a.startsWith('ability='))
   const indexArg = args.find(a => a.startsWith('drill='))
@@ -27,6 +31,7 @@ onStart(args => {
   else if (indexArg) probeKey = ['ability_sleep_dagger', 'citadel_ability_stomp', 'ability_fire_bomb'][Number(indexArg.slice(6))] ?? probeKey
   log('COUNTERSPELL TRAINER 0.2.1 —', heroes.length, 'heroes, hold Tab, random modes, timeline')
 })
+onWorld(() => { nextCleanup = 0; removedObstacles = 0 })
 setRespawnDelay(2)
 onPlayerJoin(({ connection }) => {
   if (connection.bot) return
@@ -44,6 +49,28 @@ command('trainer_start', player => trainers.get(player.slot)?.start())
 command('trainer_pause', player => trainers.get(player.slot)?.pause())
 command('trainer_here', player => trainers.get(player.slot)?.useCurrentPosition())
 onFrame(frame => {
+  // Objectives can spawn after the world event; keep the practice map clear.
+  // Removal gives no death rewards and does not touch any hero entities.
+  if (frame.timeSeconds >= nextCleanup) {
+    nextCleanup = frame.timeSeconds + 2
+    const removed = trainingObstacles.reduce((sum, name) => sum + (removeEntities(name) ?? 0), 0)
+    removedObstacles += removed
+    if (removed) log('TRAINER map objectives removed', removed)
+  }
+  if (mapProbe) {
+    if (!mapProbeSpawnedAt && frame.timeSeconds > 2.5) {
+      mapProbeInitial = removedObstacles
+      const lateTower = spawnNpc({ className: 'npc_trooper_boss', unit: 'npc_boss_tier1', team: 3, position: { x: 0, y: -1600, z: 64 } })
+      if (!lateTower) { log('TRAINER MAP FAIL late tower spawn'); mapProbe = false; serverCommand('quit'); return }
+      mapProbeSpawnedAt = frame.timeSeconds
+    }
+    if (mapProbeSpawnedAt && frame.timeSeconds > mapProbeSpawnedAt + 3) {
+      const remaining = trainingObstacles.reduce((sum, name) => sum + findEntities(name).length, 0)
+      log(mapProbeInitial > 0 && removedObstacles > mapProbeInitial && remaining === 0 ? 'TRAINER MAP PASS' : 'TRAINER MAP FAIL', 'initial', mapProbeInitial, 'total removed', removedObstacles, 'remaining', remaining)
+      mapProbe = false; serverCommand('quit'); return
+    }
+    return
+  }
   if (probe && !probePlayer && frame.timeSeconds > 1) {
     probePlayer = addBot({ hero: 'hero_wraith', name: 'Trainer probe player', team: 2 })
     if (probePlayer) {
