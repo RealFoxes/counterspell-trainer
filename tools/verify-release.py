@@ -8,7 +8,8 @@ import sys
 import zipfile
 import zlib
 
-root = Path(sys.argv[1] if len(sys.argv) > 1 else 'dist/0.2.1')
+version = json.loads((Path(__file__).resolve().parents[1] / 'mod.json').read_text(encoding='utf-8'))['version']
+root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('dist') / version
 release = json.loads((root / 'release.json').read_text(encoding='utf-8'))
 assert release['author'] == 'RealFoxes'
 assert release['requiresNode'] is False

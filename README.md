@@ -33,7 +33,26 @@ Eleven abilities have passed actual hit/block checks; the others are explicitly
 marked unverified. Complex abilities may need additional handling. The timeline
 starts with a predicted impact time and learns from observed impacts.
 
-## Run from source
+## Hyperline preview
+
+Version **0.3.0-pre.1** prepares the mode for Hyperline's servers. Enter from its
+Hyperline game page after publication; the local Escape menu addon and
+Start-Trainer.cmd are not needed for this path. The preview is for **one human**,
+with a Russian interface. Actual deployment and client UI delivery still need
+to be checked in a Hyperline Draft before Live.
+
+To prepare the creator's release from source:
+
+```powershell
+npm ci
+npm run release:hyperline
+```
+
+The result is in `dist/hyperline/0.3.0-pre.1`. Preparation runs release checks
+without uploading. See [publishing instructions](docs/PUBLISHING.md#hyperline)
+for the Draft upload and test steps.
+
+## Local run from source
 
 Requires **Windows 10/11 x64**, Deadlock installed through Steam, and
 **Node.js 22 or newer** with npm. Modlock is pinned to **0.1.136**.
@@ -72,7 +91,7 @@ the stock map files remain unchanged. Late-spawning objectives are removed too.
 
 ```powershell
 npm run release:dmm
-python tools/verify-release.py dist/0.2.1
+python tools/verify-release.py dist/0.3.0-pre.1
 ```
 
 Building DMM packages requires the installed game and a prepared Modlock

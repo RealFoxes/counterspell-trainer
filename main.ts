@@ -29,7 +29,7 @@ onStart(args => {
   const indexArg = args.find(a => a.startsWith('drill='))
   if (keyArg && abilityByKey.has(keyArg.slice(8))) probeKey = keyArg.slice(8)
   else if (indexArg) probeKey = ['ability_sleep_dagger', 'citadel_ability_stomp', 'ability_fire_bomb'][Number(indexArg.slice(6))] ?? probeKey
-  log('COUNTERSPELL TRAINER 0.2.1 —', heroes.length, 'heroes, hold Tab, random modes, timeline')
+  log('COUNTERSPELL TRAINER 0.3.0-pre.1 —', heroes.length, 'heroes, hold Tab, random modes, timeline')
 })
 onWorld(() => { nextCleanup = 0; removedObstacles = 0 })
 setRespawnDelay(2)

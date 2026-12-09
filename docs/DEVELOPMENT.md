@@ -34,6 +34,8 @@ build. A plain `npm ci` installs the CLI but does not generate that SDK link.
 | `data/validation.json` | Verified ability keys tied to a game build |
 | `tools/Build-Menu.ps1` | Local or stock Escape menu compilation |
 | `tools/Build-Release.ps1` | Public DMM and server companion packages |
+| `tools/prepare-hyperline.mjs` | Hyperline release checks and a clean built-mode snapshot |
+| `release/hyperline/` | Hyperline upload instructions and preview release notes |
 | `release/` | Player launchers, instructions and store description templates |
 
 ## Refresh game data
@@ -78,11 +80,39 @@ spawns another tower after startup, and verifies that the periodic cleanup
 removes it too. `--port=27167` runs on a separate game port. Native probes leave
 the interface relay off, so they do not replace a running client's UI package.
 
+`--mod=PATH` tests a built release instead of the default project build:
+
+```powershell
+node test/integration.mjs map 0 --port=27167 --mod=dist/hyperline/0.3.0-pre.1/mod
+```
+
+## Hyperline preview
+
+```powershell
+npm run release:hyperline
+```
+
+This uses `modlock publish --to archive` to exercise the official release build
+and publishing checks entirely locally. Its service archive stays under
+`.runtime/`; the reviewable mode snapshot, licenses, notes and hashes go under
+`dist/hyperline/<version>`. No Steam sign-in or game configuration change is
+needed. Windows x64, Node and the pinned npm dependencies are required; Modlock
+may download its compiler/interpreter dependencies on a first run.
+
+`test/hyperline-smoke.mjs` starts that snapshot in Modlock's actual sandbox,
+checks that joining produces the HUD and hold-Tab menu, then opens settings
+through the trainer command. It uses no local menu scripts or VPK, and does not
+launch Deadlock. This verifies UI generation, not rendering in a game client.
+The Hyperline Draft still needs an end-to-end client test before Live.
+
+`npm run publish:hyperline` is a separate, explicit upload of current source to
+Hyperline as a prerelease. It is never called by CI or release preparation.
+
 ## Release checks
 
 ```powershell
 npm run release:dmm
-python tools/verify-release.py dist/0.2.1
+python tools/verify-release.py dist/0.3.0-pre.1
 powershell -NoProfile -ExecutionPolicy Bypass -File test/release-smoke.ps1
 ```
 

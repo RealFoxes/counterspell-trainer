@@ -1,6 +1,10 @@
-param([string]$ReleaseDirectory = (Join-Path $PSScriptRoot '..\dist\0.2.1'))
+param([string]$ReleaseDirectory)
 $ErrorActionPreference = 'Stop'
 $project = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+if (-not $ReleaseDirectory) {
+    $version = (Get-Content -LiteralPath (Join-Path $project 'mod.json') -Raw | ConvertFrom-Json).version
+    $ReleaseDirectory = Join-Path $project ('dist\' + $version)
+}
 $zip = Get-ChildItem -LiteralPath $ReleaseDirectory -Filter '*-Server-Windows.zip' | Select-Object -First 1
 if (-not $zip) { throw 'Build the release first.' }
 try { $existing = Invoke-RestMethod -Uri http://127.0.0.1:27068/health -UseBasicParsing -TimeoutSec 1 } catch { $existing = $null }

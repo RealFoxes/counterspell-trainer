@@ -1,9 +1,51 @@
 {
   "slug": "counterspell-trainer",
   "name": "Counterspell Trainer",
-  "version": "0.2.1",
+  "version": "0.3.0-pre.1",
   "author": "RealFoxes",
   "description": "Configurable Counterspell practice on the stock Deadlock map, with hero and ability selection, random modes and a timing timeline.",
   "language": "LANGUAGE_TYPESCRIPT",
-  "map": "dl_midtown"
+  "map": "dl_midtown",
+  "placement": "dedicatedOnly",
+  "games": [
+    {
+      "gameId": "mod-counterspell-trainer",
+      "name": "Counterspell Trainer",
+      "summary": "Practice Counterspell against configurable enemy abilities.",
+      "description": "Solo Counterspell practice on the stock Deadlock map. Hold Tab to choose heroes, toggle abilities and configure attack direction, distance and pauses. Release Tab to practice, then review the timing timeline. The interface is currently in Russian. Experimental: 11 abilities have passed native hit/block checks; other enabled abilities are marked unverified.",
+      "players": "1 (solo practice)",
+      "length": "As long as you like",
+      "seating": "GAME_SEATING_ROTATION",
+      "heroes": "GAME_HEROES_MOD",
+      "experimental": true,
+      "highlights": [
+        "Choose from 44 heroes and toggle individual abilities",
+        "Custom roster, random six or full random",
+        "Configure attack direction, distance and pauses",
+        "Timeline with a parry window and press markers",
+        "Automatic Counterspell, health and cooldown resets",
+        "Stock map with Guardian towers and Walkers removed"
+      ],
+      "rules": [
+        "Start a lobby on your own; multiplayer practice is not supported in this preview.",
+        "Your training hero and Counterspell item are prepared automatically.",
+        "Hold Tab to configure heroes and abilities. Passive and known utility abilities are locked.",
+        "Click Start (Начать), then release Tab. Enemies take turns using the selected abilities.",
+        "Use your normal parry key. Holding Tab pauses attacks; releasing it resumes them.",
+        "A green marker confirms Counterspell triggered; an unverified cast never counts as a success.",
+        "Unverified abilities may need additional handling and can be skipped if their cast fails.",
+        "Training timings depend on server ticks and connection latency."
+      ],
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/RealFoxes/counterspell-trainer/2137d8303e53032b87f8811305d65975dd3568dc/docs/images/settings.png",
+          "caption": "Hold Tab to select heroes, toggle abilities and configure the drill."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/RealFoxes/counterspell-trainer/2137d8303e53032b87f8811305d65975dd3568dc/docs/images/training.png",
+          "caption": "A confirmed Counterspell with the timing window and press markers."
+        }
+      ]
+    }
+  ]
 }

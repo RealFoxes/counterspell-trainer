@@ -1,8 +1,10 @@
-# Counterspell Trainer 0.2.1 — Deadlock
+# Counterspell Trainer 0.3.0-pre.1 — Deadlock
 
 [English](../README.md) · Автор: **RealFoxes** · [MIT](../LICENSE)
 
-Локальная тренировка Counterspell на стандартной карте `dl_midtown`. В меню по Esc из убежища добавляется отдельная кнопка **Counterspell Trainer**.
+Тренировка Counterspell на стандартной карте `dl_midtown`. Через Hyperline
+вход выполняется со страницы игры. Для локального запуска есть отдельная
+кнопка **Counterspell Trainer** в меню по Esc из убежища.
 
 В тренировочном сервере башни-стражи и волкеры убираются без наград за убийство.
 Файлы стандартной карты не меняются. Очистка также убирает объекты, появившиеся позже.
@@ -17,7 +19,29 @@
 
 ![Counterspell сработал — результат на таймлайне](images/training.png)
 
-## Запуск и управление
+## Версия для Hyperline
+
+Подготовлена тестовая версия **0.3.0-pre.1**, рассчитанная на одного человека.
+Интерфейс остаётся на русском. Hyperline запускает сессию на своём сервере и
+подключает игрока; локальная кнопка в Esc и Start-Trainer.cmd для этого пути
+не нужны. Настройки на Tab и таймлайн остаются частью игрового режима.
+
+Для подготовки и загрузки из корня проекта:
+
+```powershell
+npm ci
+npm run release:hyperline
+# После просмотра подготовленной сборки — загрузка тестового Draft:
+npm run publish:hyperline
+```
+
+Подготовка сохраняет проверяемые файлы в `dist/hyperline/0.3.0-pre.1` и ничего
+не загружает на сайт. Команда publish открывает вход через Steam при
+необходимости. Запуск на серверах Hyperline нужно проверить в Draft без
+локального установщика перед Live; пока эта проверка не выполнена.
+Подробные шаги: [инструкция Hyperline](../release/hyperline/README.ru.md).
+
+## Локальный запуск и управление
 
 После клонирования репозитория сначала установи зависимости и собери мод:
 
@@ -95,7 +119,7 @@ node test/integration.mjs roster
 
 ## Публичная сборка для DMM
 
-Автор: **RealFoxes**. Команда `npm run release:dmm` создаёт в `dist/0.2.1` два
+Автор: **RealFoxes**. Команда `npm run release:dmm` создаёт в `dist/0.3.0-pre.1` два
 проверяемых архива: меню для DMM и обязательный серверный пакет для Windows.
 Игрокам не нужно устанавливать Node.js или npm. DMM устанавливает кнопку,
 `Start-Server.cmd` из распакованного серверного пакета поднимает тренировку.
@@ -107,7 +131,7 @@ node test/integration.mjs roster
 
 ```powershell
 npm run release:dmm
-python tools/verify-release.py dist/0.2.1
+python tools/verify-release.py dist/0.3.0-pre.1
 # После остановки обычного сервера:
 powershell -NoProfile -ExecutionPolicy Bypass -File test/release-smoke.ps1
 ```

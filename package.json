@@ -1,9 +1,17 @@
 {
-  "name": "deadlock-counterspell-trainer", "version": "0.2.1", "private": true, "type": "module",
+  "name": "deadlock-counterspell-trainer", "version": "0.3.0-pre.1", "private": true, "type": "module",
   "description": "Configurable Counterspell practice for Deadlock, built with Modlock.",
   "author": "RealFoxes",
   "license": "MIT",
   "engines": { "node": ">=22" },
-  "scripts": { "build": "modlock build", "typecheck": "tsc --noEmit", "dev": "modlock dev", "release:dmm": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Build-Release.ps1", "test": "node --test test/core.test.mjs test/menu-actions.test.mjs test/trainer.test.mjs" },
+  "scripts": {
+    "build": "modlock build",
+    "typecheck": "tsc --noEmit",
+    "dev": "modlock dev",
+    "release:hyperline": "node tools/prepare-hyperline.mjs",
+    "publish:hyperline": "modlock publish --to hyperline --prerelease --notes \"First Hyperline preview: hold-Tab settings, configurable heroes and abilities, timing timeline, cleared training objectives. UI in Russian; solo practice.\"",
+    "release:dmm": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Build-Release.ps1",
+    "test": "node --test test/core.test.mjs test/menu-actions.test.mjs test/trainer.test.mjs"
+  },
   "devDependencies": { "@modlock/modlock": "0.1.136", "typescript": "5.9.3" }
 }
